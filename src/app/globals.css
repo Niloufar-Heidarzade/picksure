@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+body {
+  min-height: 100%;
+  background-color: #171E2B;
+}
+
 @keyframes float {
   0%,
   100% {

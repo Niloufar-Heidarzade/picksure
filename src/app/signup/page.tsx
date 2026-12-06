@@ -2,19 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 
 export default function SignUp() {
+  const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   return (
-    <section className="min-h-screen bg-background">
-      <header className="w-full h-[70px] sm:h-[110px] flex justify-between items-center px-[20px] sm:px-[40px] lg:px-[80px]">
+    <section className="min-h-screen bg-background px-[clamp(20px,5vw,120px)] py-[max(10px,0.5vw)]">
+      {/* header section */}
+      <header className="w-full h-[70px] sm:h-[110px] flex justify-between items-center">
+        {/* logo */}
         <Link
           href="/"
-          className="font-heading font-extrabold text-[18px] sm:text-[24px] lg:text-[28px]"
+          className="font-heading font-extrabold text-[max(18px,1.8vw)]"
         >
           <span className="text-text-primary">Pick</span>
           <span className="text-persimmon">Sure</span>
         </Link>
-        <p className="font-body text-text-secondary text-[12px] sm:text-[14px] lg:text-[18px]">
+        {/* nav to login */}
+        <p className="font-body text-text-secondary text-[max(12px,1vw)]">
           <span className="hidden sm:inline">
             Already have an account? {"  "}
           </span>
@@ -26,16 +32,18 @@ export default function SignUp() {
           </Link>
         </p>
       </header>
+      {/* signup page main content */}
       <main className="flex sm:flex-row flex-col-reverse w-full pb-10">
-        <div className="w-full sm:w-1/2 sm:min-h-[calc(100vh-110px)] flex flex-col gap-4 items-center justify-center px-[20px] sm:px-[40px] lg:px-[80px] py-10">
-          <h1 className="hidden sm:block font-heading font-extrabold text-[28px] lg:text-[30px] bg-clip-text text-transparent bg-[linear-gradient(to_right,#F2E8DA_0%,#83AFC0_25%,#B9A5D0_60%,#E78355_100%)]">
+        {/* heading and form section */}
+        <div className="w-full sm:w-1/2 sm:min-h-[calc(100vh-110px)] flex flex-col gap-4 items-center justify-center pr-[20px] py-10">
+          <h1 className="hidden sm:block font-heading font-extrabold text-[max(28px,2.5vw)] bg-clip-text text-transparent bg-[linear-gradient(to_right,#F2E8DA_0%,#83AFC0_25%,#B9A5D0_60%,#E78355_100%)]">
             Join our community of movie &amp; series lovers
           </h1>
-          <form className="w-full flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
+          <form className="w-full flex flex-col gap-[max(20px,1.7vw)]">
+            <div className="flex flex-col gap-[max(8px,0.8vw)]">
               <label
                 htmlFor="email"
-                className="font-body font-bold text-text-secondary text-[10px] sm:text-[12px]"
+                className="font-body font-bold text-text-secondary text-[max(10px,1vw)]"
               >
                 EMAIL ADDRESS
               </label>
@@ -43,13 +51,13 @@ export default function SignUp() {
                 type="email"
                 id="email"
                 placeholder="Enter your email address"
-                className="w-full h-[40px] sm:h-[46px] lg:h-[58px] bg-surface border border-2 border-border rounded-[12px] pl-[20px] text-[10px] sm:text-[12px] lg:text-[15px] font-body font-regular text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
+                className="w-full h-[max(40px,3.8vw)] bg-surface border border-2 border-border rounded-[max(12px,0.8vw)] px-[max(20px,1.1vw)] text-[max(10px,1.2vw)] font-body font-regular text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
               />
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-[max(8px,0.8vw)]">
               <label
                 htmlFor="username"
-                className="font-body font-bold text-text-secondary text-[10px] sm:text-[12px]"
+                className="font-body font-bold text-text-secondary text-[max(10px,1vw)]"
               >
                 USERNAME
               </label>
@@ -57,45 +65,80 @@ export default function SignUp() {
                 type="text"
                 id="username"
                 placeholder="Choose your username"
-                className="w-full h-[40px] sm:h-[46px] lg:h-[58px] bg-surface border border-2 border-border rounded-[12px] pl-[20px] text-[10px] sm:text-[12px] lg:text-[15px] font-body font-regular text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
+                className="w-full h-[max(40px,3.8vw)] bg-surface border border-2 border-border rounded-[max(12px,0.8vw)] px-[max(20px,1.1vw)] text-[max(10px,1.2vw)] font-body font-regular text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
               />
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-[max(8px,0.8vw)]">
               <label
                 htmlFor="password"
-                className="font-body font-bold text-text-secondary text-[10px] sm:text-[12px]"
+                className="font-body font-bold text-text-secondary text-[max(10px,1vw)]"
               >
                 PASSWORD
               </label>
-              <input
-                type="password"
-                id="password"
-                placeholder="Choose your password"
-                className="w-full h-[40px] sm:h-[46px] lg:h-[58px] bg-surface border border-2 border-border rounded-[12px] pl-[20px] text-[10px] sm:text-[12px] lg:text-[15px] font-body font-regular text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
-              />
+              <div className="relative group">
+                <input
+                  type={isPasswordHidden ? "password" : "text"}
+                  id="password"
+                  placeholder="Choose your password"
+                  className="w-full h-[max(40px,3.8vw)] bg-surface border border-2 border-border rounded-[max(12px,0.8vw)] px-[max(20px,1.1vw)] text-[max(10px,1.2vw)] font-body font-regular text-text-primary placeholder:text-text-secondary group-hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
+                />
+                <button
+                  type="button"
+                  className="absolute right-[max(16px,1vw)] top-1/2 -translate-y-1/2 text-text-secondary hover:text-persimmon transition-all duration-150 ease-in-out cursor-pointer"
+                  onClick={() => setIsPasswordHidden(!isPasswordHidden)}
+                  aria-label={
+                    isPasswordHidden ? "Show password" : "Hide password"
+                  }
+                  title={isPasswordHidden ? "Show password" : "Hide password"}
+                >
+                  {isPasswordHidden ? (
+                    <Eye className="w-[max(16px,1.25vw)] h-[max(16px,1.25vw)]" />
+                  ) : (
+                    <EyeOff className="w-[max(16px,1.25vw)] h-[max(16px,1.25vw)]" />
+                  )}
+                </button>
+              </div>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-[max(8px,0.8vw)]">
               <label
-                htmlFor="confirmPassword"
-                className="font-body font-bold text-text-secondary text-[10px] sm:text-[12px]"
+                htmlFor="password"
+                className="font-body font-bold text-text-secondary text-[max(10px,1vw)]"
               >
                 CONFIRM PASSWORD
               </label>
-              <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Enter your password again"
-                className="w-full h-[40px] sm:h-[46px] lg:h-[58px] bg-surface border border-2 border-border rounded-[12px] pl-[20px] text-[10px] sm:text-[12px] lg:text-[15px] font-body font-normal text-text-primary placeholder:text-text-secondary hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
-              />
+              <div className="relative group">
+                <input
+                  type={isPasswordHidden ? "password" : "text"}
+                  id="password"
+                  placeholder="Re-enter your password"
+                  className="w-full h-[max(40px,3.8vw)] bg-surface border border-2 border-border rounded-[max(12px,0.8vw)] px-[max(20px,1.1vw)] text-[max(10px,1.2vw)] font-body font-regular text-text-primary placeholder:text-text-secondary group-hover:border-sky focus:outline-none focus:border-persimmon caret-persimmon transition-all duration-150 ease-in-out"
+                />
+                <button
+                  type="button"
+                  className="absolute right-[max(16px,1vw)] top-1/2 -translate-y-1/2 text-text-secondary hover:text-persimmon transition-all duration-150 ease-in-out cursor-pointer"
+                  onClick={() => setIsPasswordHidden(!isPasswordHidden)}
+                  aria-label={
+                    isPasswordHidden ? "Show password" : "Hide password"
+                  }
+                  title={isPasswordHidden ? "Show password" : "Hide password"}
+                >
+                  {isPasswordHidden ? (
+                    <Eye className="w-[max(16px,1.25vw)] h-[max(16px,1.25vw)]" />
+                  ) : (
+                    <EyeOff className="w-[max(16px,1.25vw)] h-[max(16px,1.25vw)]" />
+                  )}
+                </button>
+              </div>
             </div>
             <button
               type="submit"
-              className="w-full h-[40px] sm:h-[46px] lg:h-[58px] bg-persimmon text-text-on-accent text-[12px] sm:text-[14px] lg:text-[16px] font-body font-bold rounded-[12px] hover:bg-[#F09468] active:bg-[#CF7048] mt-5 cursor-pointer transition-all duration-150 ease-in-out"
+              className="w-full h-[max(40px,3.8vw)] bg-persimmon text-text-on-accent text-[max(12px,1.2vw)] font-body font-bold rounded-[max(12px,0.8vw)] hover:bg-[#F09468] active:bg-[#CF7048] mt-5 cursor-pointer transition-all duration-150 ease-in-out"
             >
               Create my account
             </button>
           </form>
         </div>
+        {/* illustration section */}
         <div className="w-full sm:w-1/2 flex justify-center items-center h-[155px] sm:h-[calc(100vh-110px)] min-pb-[30px]">
           <Image
             src="/images/signup.svg"

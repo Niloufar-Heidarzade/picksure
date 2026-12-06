@@ -58,6 +58,7 @@ export default function HeroSection() {
           />
         </div>
       </div>
+      <a href="https://storyset.com/user">User illustrations by Storyset</a>
     </section>
   );
 }
