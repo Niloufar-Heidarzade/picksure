@@ -14,7 +14,7 @@ datasource db {
 
 model User {
   id              String    @id
-  name            String
+  name            String?
   email           String
   emailVerified   Boolean   @default(false)
   image           String?
@@ -22,6 +22,7 @@ model User {
   updatedAt       DateTime  @updatedAt
   username        String
   displayUsername String
+  onboardingCompleted  Boolean  @default(false) 
   sessions        Session[]
   accounts        Account[]
 
